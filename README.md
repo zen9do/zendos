@@ -1,0 +1,2 @@
+# zendos
+new player
