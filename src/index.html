@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>World Clock Widget</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="bar">
+      <div class="brand"><span class="dot"></span><span id="title">World Clock</span></div>
+      <div class="actions">
+        <button id="btnAdd" class="icon" title="Add">＋</button>
+        <button id="btnPin" class="icon" title="Pin">📌</button>
+        <button id="btnSettings" class="icon" title="Settings">⚙</button>
+        <button id="btnHide" class="icon" title="Hide">✕</button>
+      </div>
+    </header>
+
+    <main id="clocks" class="clocks"></main>
+
+    <!-- add-clock panel -->
+    <section id="addPanel" class="panel hidden">
+      <div class="panel-head">
+        <input id="search" type="text" autocomplete="off" spellcheck="false" />
+        <button id="closeAdd" class="icon">✕</button>
+      </div>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <!-- settings panel -->
+    <section id="settingsPanel" class="panel hidden">
+      <div class="panel-head">
+        <strong id="settingsTitle">Settings</strong>
+        <button id="closeSettings" class="icon">✕</button>
+      </div>
+      <div class="settings">
+        <label class="row"><span data-i18n="language"></span>
+          <select id="optLang">
+            <option value="auto">Auto</option>
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
+        <label class="row"><span data-i18n="theme"></span>
+          <select id="optTheme">
+            <option value="dark" data-i18n="dark"></option>
+            <option value="light" data-i18n="light"></option>
+            <option value="auto" data-i18n="system"></option>
+          </select>
+        </label>
+        <label class="row"><span data-i18n="h24"></span><input id="opt24" type="checkbox" /></label>
+        <label class="row"><span data-i18n="seconds"></span><input id="optSec" type="checkbox" /></label>
+        <label class="row"><span data-i18n="compact"></span><input id="optCompact" type="checkbox" /></label>
+        <label class="row"><span data-i18n="pin"></span><input id="optPin" type="checkbox" /></label>
+        <label class="row"><span data-i18n="login"></span><input id="optLogin" type="checkbox" /></label>
+        <label class="row"><span data-i18n="opacity"></span><input id="optOpacity" type="range" min="30" max="100" step="5" /></label>
+        <p class="hint" data-i18n="tips"></p>
+        <div class="foot"><span id="ver"></span><button id="btnQuit" class="link" data-i18n="quit"></button></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="tzdata.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
