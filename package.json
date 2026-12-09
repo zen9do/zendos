@@ -1,7 +1,7 @@
 {
   "name": "world-clock-widget",
   "productName": "World Clock Widget",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A small desktop widget that shows the time in the countries you choose.",
   "main": "main.js",
   "author": "Samuel",
