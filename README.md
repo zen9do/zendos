@@ -32,7 +32,7 @@ npm start
    git add .
    git commit -m "first release"
    git branch -M main
-   git remote add origin https://github.com/<내아이디>/world-clock-widget.git
+   git remote add origin https://github.com/zen9do/zendos.git
    git push -u origin main
    ```
 3. 버전 태그를 올리면 자동 빌드가 시작됩니다.
@@ -41,7 +41,7 @@ npm start
    git push origin v1.0.0
    ```
 4. 약 5~10분 뒤 저장소의 **Releases** 페이지에 설치 파일이 올라옵니다. 이 링크를 공유하면 됩니다.
-   `https://github.com/<내아이디>/world-clock-widget/releases/latest`
+   `https://github.com/zen9do/zendos/releases/latest`
 
 | 파일 | 대상 |
 |---|---|

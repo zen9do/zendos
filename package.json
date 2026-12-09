@@ -19,29 +19,64 @@
   "build": {
     "appId": "com.zendo.worldclockwidget",
     "productName": "World Clock Widget",
-    "artifactName": "WorldClockWidget-${version}-${os}-${arch}.${ext}",
-    "directories": { "buildResources": "build", "output": "dist" },
-    "files": ["main.js", "preload.js", "src/**/*", "build/tray*.png"],
+    "artifactName": "WorldClockWidget-${os}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/tray*.png"
+    ],
     "mac": {
       "category": "public.app-category.utilities",
       "icon": "build/icon.png",
-      "target": [{ "target": "dmg", "arch": ["universal"] }]
+      "identity": null,
+      "artifactName": "WorldClockWidget-Mac.${ext}",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
     },
-    "dmg": { "title": "World Clock Widget" },
+    "dmg": {
+      "title": "World Clock Widget"
+    },
     "win": {
       "icon": "build/icon.png",
+      "artifactName": "WorldClockWidget-Windows.${ext}",
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
     "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
       "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
       "shortcutName": "World Clock Widget"
     },
-    "portable": { "artifactName": "WorldClockWidget-${version}-portable.${ext}" },
-    "linux": { "icon": "build/icon.png", "target": ["AppImage"] }
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "afterPack": "build/adhoc-sign.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zen9do/zendos.git"
   }
 }

@@ -31,14 +31,14 @@ jobs:
       - name: Build installers
         run: npx electron-builder --publish never
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false   # 코드서명 인증서 없이 빌드
+          CSC_IDENTITY_AUTO_DISCOVERY: false   # 유료 인증서 없이 빌드 (맥은 ad-hoc 서명)
 
       - uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.os }}
           path: |
-            dist/*.dmg
-            dist/*.exe
+            dist/WorldClockWidget-*.dmg
+            dist/WorldClockWidget-*.exe
           if-no-files-found: error
 
   release:
@@ -46,11 +46,14 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          name: World Clock Widget ${{ github.ref_name }}
+          body_path: .github/RELEASE_NOTES.md
           files: out/*
-          generate_release_notes: true
+          make_latest: true
